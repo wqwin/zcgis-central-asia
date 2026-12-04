@@ -10,11 +10,11 @@ export interface SiteSettings {
   };
 }
 
-const STORAGE_KEY = 'zcgis_site_settings_v2';
+const STORAGE_KEY = 'zcgis_site_settings_v3';
 const CHANGE_EVENT = 'zcgis-settings-updated';
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
-  heroBgVideoUrl: '/videos/zcgis-hero-loop.mp4',
+  heroBgVideoUrl: '/videos/zcgis-hero-1080p.mp4',
   promoVideoUrl: '/videos/zcgis-promo.mp4',
   tdk: {
     ru: {
