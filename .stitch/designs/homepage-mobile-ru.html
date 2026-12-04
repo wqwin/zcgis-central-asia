@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZCGIS — Интегрированная геопространственная аналитика «Космос–Воздух–Земля»</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#f7fafd",
+            "on-error-container": "#93000a",
+            "error": "#ba1a1a",
+            "primary-fixed": "#d5e3ff",
+            "outline-variant": "#c4c6cf",
+            "inverse-on-surface": "#eef1f4",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#003ea8",
+            "surface-variant": "#e0e3e6",
+            "secondary-fixed-dim": "#83cfff",
+            "on-secondary-fixed": "#001e2d",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f7fafd",
+            "on-secondary-container": "#004a69",
+            "on-tertiary-container": "#5f8aff",
+            "primary": "#00142f",
+            "on-primary-fixed-variant": "#30476a",
+            "on-secondary-fixed-variant": "#004c6b",
+            "secondary-container": "#3dbeff",
+            "on-primary-container": "#7a91b7",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#c6e7ff",
+            "secondary": "#00658d",
+            "tertiary-fixed": "#dbe1ff",
+            "outline": "#74777f",
+            "surface-tint": "#485f83",
+            "on-surface": "#181c1e",
+            "surface-container-high": "#e5e8eb",
+            "tertiary-fixed-dim": "#b4c5ff",
+            "primary-container": "#0f294a",
+            "inverse-primary": "#b0c8f1",
+            "on-background": "#181c1e",
+            "surface-container": "#ebeef1",
+            "background": "#f7fafd",
+            "surface-container-highest": "#e0e3e6",
+            "on-primary-fixed": "#001b3b",
+            "tertiary-container": "#002367",
+            "surface-dim": "#d7dadd",
+            "tertiary": "#00113b",
+            "on-surface-variant": "#44474e",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#00174b",
+            "surface-container-low": "#f1f4f7",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#b0c8f1",
+            "inverse-surface": "#2d3133",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Montserrat"
+            ],
+            "display": [
+              "Montserrat"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-headline {
+      font-family: 'Montserrat', sans-serif;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
+<!-- 1. Compact Sticky Mobile Header & Desktop TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 h-16">
+<!-- Left: Brand Logo with geometric globe emblem -->
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-secondary-container shadow-sm">
+<span class="material-symbols-outlined text-xl">public</span>
+</div>
+<span class="font-headline text-xl font-extrabold tracking-tight text-primary">ZCGIS</span>
+</a>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-headline font-semibold text-sm tracking-tight text-secondary font-bold pb-1 hover:text-secondary transition-colors duration-200 whitespace-nowrap" href="#solutions">Решения</a>
+<a class="font-headline font-semibold text-sm tracking-tight text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200 whitespace-nowrap" href="#platform-3d">Платформа 3D</a>
+<a class="font-headline font-semibold text-sm tracking-tight text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200 whitespace-nowrap" href="#news">Проекты</a>
+<a class="font-headline font-semibold text-sm tracking-tight text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200 whitespace-nowrap" href="#trust">Квалификации</a>
+<a class="font-headline font-semibold text-sm tracking-tight text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200 whitespace-nowrap" href="#trust">О компании</a>
+<a class="font-headline font-semibold text-sm tracking-tight text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200 whitespace-nowrap" href="#lead-form">Контакты</a>
+</nav>
+<!-- Right Controls: RU | EN pill + Hamburger (Mobile) / CTA (Desktop) -->
+<div class="flex items-center gap-2.5">
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low text-primary font-headline font-semibold text-xs tracking-tight hover:bg-surface-container-high transition-colors active:scale-95" id="lang-toggle" type="button">
+          RU | EN
+        </button>
+<a class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-secondary-container text-on-secondary-fixed font-headline font-bold text-sm hover:bg-secondary hover:text-on-secondary transition-all active:scale-95 whitespace-nowrap" href="#lead-form">
+          Запросить расчёт
+        </a>
+<button aria-label="Открыть меню" class="md:hidden p-2 rounded-lg text-primary hover:bg-surface-container-low transition-colors active:scale-95" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-surface-container-lowest px-4 pb-5 pt-2 shadow-md" id="mobile-menu">
+<nav class="flex flex-col space-y-2">
+<a class="mobile-nav-link px-3 py-2.5 rounded-lg font-headline font-semibold text-sm text-secondary bg-secondary-fixed/40" href="#solutions">Решения</a>
+<a class="mobile-nav-link px-3 py-2.5 rounded-lg font-headline font-medium text-sm text-on-surface-variant hover:bg-surface-container-low" href="#platform-3d">Платформа 3D</a>
+<a class="mobile-nav-link px-3 py-2.5 rounded-lg font-headline font-medium text-sm text-on-surface-variant hover:bg-surface-container-low" href="#news">Проекты</a>
+<a class="mobile-nav-link px-3 py-2.5 rounded-lg font-headline font-medium text-sm text-on-surface-variant hover:bg-surface-container-low" href="#trust">Квалификации</a>
+<a class="mobile-nav-link px-3 py-2.5 rounded-lg font-headline font-medium text-sm text-on-surface-variant hover:bg-surface-container-low" href="#trust">О компании</a>
+<a class="mobile-nav-link px-3 py-2.5 rounded-lg font-headline font-medium text-sm text-on-surface-variant hover:bg-surface-container-low" href="#lead-form">Контакты</a>
+</nav>
+</div>
+</header>
+<main>
+<!-- 2. Lightweight Mobile Hero Section (Dark Navy #0F294A surface) -->
+<section class="relative bg-primary-container text-on-primary overflow-hidden">
+<!-- Static Lightweight Topographic / Satellite Background -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-30" data-alt="High-resolution satellite topographic terrain map of Central Asia and Xi'an Silk Road corridor rendered in deep navy blue and subtle cyan contour lines. Clean enterprise geospatial technology aesthetic with crisp elevation grids, subtle atmospheric lighting, and authoritative technical precision. No text, ultra-clean dark navy background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaZ1Q-HxYKYWYQzSxUKdElZVwKgj5MKBc81kT2XY1iDFBq_LL2khKoyZOy-V-A7xt-YeoEmajYTkE_na4UvnXNEuMpbmsi6JXo46yUVU5OUTs3k_RyJmdvgZsQT_AhHv7xHmjDmeSHBGtNlQENYu10ocmhWCHEmBSe4MnJuCJ5cJNPGPpe6gjXwEcLSDJdo6CLNgq5_NgNP8b73AtM_ug3lolRg3HrLuT2QZuWkr5sgdWowLBGxfR34MD_PWP4qA"/>
+<div class="absolute inset-0 bg-gradient-to-b from-primary-container/80 via-primary-container/85 to-primary-container"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 pt-10 pb-12 md:py-20">
+<div class="max-w-2xl">
+<!-- Eyebrow Badge -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary/60 border border-secondary-container/30 mb-5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-headline font-bold text-[11px] tracking-wider text-secondary-container">ГРУППА КОМПАНИЙ ZCGIS · СИАНЬ</span>
+</div>
+<!-- Bold H1 sized cleanly at 26px on mobile -->
+<h1 class="font-headline font-extrabold text-[26px] md:text-4xl leading-[1.22] tracking-tight text-on-primary mb-4">
+            Интегрированная геопространственная аналитика «Космос–Воздух–Земля»
+          </h1>
+<!-- Subtitle -->
+<p class="font-body text-sm md:text-base leading-relaxed text-inverse-on-surface/90 mb-8">
+            Более 25 лет опыта в ГИС, БПЛА-аэрофотосъемке и ИИ-мониторинге от группы компаний ZCGIS (Сиань)
+          </p>
+<!-- Vertically Stacked Full-Width CTA Buttons -->
+<div class="flex flex-col sm:flex-row gap-3">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-secondary-container text-on-secondary-fixed font-headline font-bold text-sm shadow-sm hover:bg-secondary hover:text-on-secondary transition-all active:scale-95" href="#platform-3d">
+<span class="material-symbols-outlined text-lg">view_in_ar</span>
+<span>Открыть 3D-демо</span>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border border-secondary-container/60 text-on-primary font-headline font-semibold text-sm hover:bg-primary/60 transition-all active:scale-95" href="https://t.me/" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-lg text-secondary-container">send</span>
+<span>Написать в Telegram</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. 2x2 Trust Metrics Grid -->
+<section class="bg-surface-container-lowest py-8 md:py-12" id="trust">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+<!-- Card 1 -->
+<div class="p-4 md:p-5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline font-extrabold text-xl md:text-2xl text-primary">1999 г.</span>
+<span class="material-symbols-outlined text-secondary text-xl">history</span>
+</div>
+<p class="font-body text-xs md:text-sm text-on-surface-variant leading-snug">25+ лет опыта в ГИС</p>
+</div>
+<!-- Card 2 -->
+<div class="p-4 md:p-5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline font-extrabold text-xl md:text-2xl text-primary">Class-A</span>
+<span class="material-symbols-outlined text-secondary text-xl">verified</span>
+</div>
+<p class="font-body text-xs md:text-sm text-on-surface-variant leading-snug">Тройная высшая лицензия</p>
+</div>
+<!-- Card 3 -->
+<div class="p-4 md:p-5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline font-extrabold text-lg md:text-2xl text-primary">Полный цикл</span>
+<span class="material-symbols-outlined text-secondary text-xl">layers</span>
+</div>
+<p class="font-body text-xs md:text-sm text-on-surface-variant leading-snug">Данные + ПО + Планирование</p>
+</div>
+<!-- Card 4 -->
+<div class="p-4 md:p-5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline font-extrabold text-xl md:text-2xl text-primary">Сиань</span>
+<span class="material-symbols-outlined text-secondary text-xl">hub</span>
+</div>
+<p class="font-body text-xs md:text-sm text-on-surface-variant leading-snug">Центр Шелкового пути</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Vertical Product & Solution Matrix (4 Single-Column Cards on Mobile) -->
+<section class="bg-surface-container-low py-10 md:py-16" id="solutions">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="mb-7">
+<span class="font-headline font-bold text-xs uppercase tracking-wider text-secondary block mb-1.5">Технологическая платформа</span>
+<h2 class="font-headline font-extrabold text-2xl md:text-3xl text-primary tracking-tight">Продукты и решения ZCGIS</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+<!-- Product 1: ZCGIS SpaceBase® -->
+<article class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-outline-variant/40 flex flex-col">
+<div class="aspect-video w-full bg-primary-container relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Enterprise geospatial spatial database architecture visualization showing multi-layered vector and raster map tiles, OGC coordinate grid overlays, and glowing cyan data nodes over a deep navy blue globe surface. Clean, authoritative GIS software aesthetic, crisp technical lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4DTZmmPIKaLz5CE_x4Ti5vBpkvSdspIPptgDfcsGrnvB8fmtZxxo90qZlj1VHwTjwqgk6Utz7gPTr3hAcQh6jeosHGwHZ6u9ECX6h7Bow9oM-xwFYSkHBT7__Kwxpxub3FThIfmCFZEOWY2WotuoVfYRUFFIBwxljeuoR-3QQBjYGevl1Cp7Kuqnn-_Drcz0XJXHQzqGzV40fpoI32uhB4fxBsRToBpEsH7OlNDZKJls7TqEHCrYm_5P7CPkbMw"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-lg text-primary mb-2 leading-snug">
+                  ZCGIS SpaceBase® — Платформа пространственных данных
+                </h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                  Двухъядерная архитектура, OGC &amp; СК-42/WGS84
+                </p>
+</div>
+</div>
+</article>
+<!-- Product 2: ZCGIS AgriSense® -->
+<article class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-outline-variant/40 flex flex-col">
+<div class="aspect-video w-full bg-primary-container relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Multispectral satellite and drone agricultural monitoring view of vast Central Asian farmlands with precision NDVI vegetation index overlays in cyan and emerald tones, parcel boundaries, and clean enterprise GIS telemetry interface. Bright, technical, high-precision aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ0F27LayR0T8OzdbEmxq8MSmWETxb-pj2l9EUuDbUt3rzLNAzBDKL0waHuTEJVQ7Jc89pZeby1VLKw1keJ47m1nFxwyDzK2k0JISRucC3TOym3CcaLRj9R48EDmgUo7mGum-JjSKGT1CCxKlF1ScmWYqHuc5Uen3YUkRH76ykxowyUnr2a2mpK8bGXZsXO69vjUZWTO9zu1THBlaDrpRqtWmiXKbUDd51aiJSUfz-mwksSxKX3TrPQi4ydm6Nrg"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-lg text-primary mb-2 leading-snug">
+                  ZCGIS AgriSense® — Цифровое земледелие и мониторинг
+                </h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                  Спутниковый + БПЛА мониторинг и охрана пахотных земель
+                </p>
+</div>
+</div>
+</article>
+<!-- Product 3: ZCGIS SkyEye® -->
+<article class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-outline-variant/40 flex flex-col">
+<div class="aspect-video w-full bg-primary-container relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Industrial survey UAV drone flying over mountainous terrain scanning with a cyan LiDAR laser point cloud beam, generating a crisp 3D digital elevation model DEM and orthomosaic DOM. Deep navy sky, clean enterprise engineering aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0A97P0Jj2OdhMDokWiCJWoh7aG_Zb_AAb5dZk685zpsbkm05KJutsiuYlMMttB_vXiWg8eP3_UR09GCYehsaNsq-oOc7xeQlubuvcrcRPdCUYni1m39lYdDM_Dvh_cyvpzr7kKez3SzxjciWbw19sLGx7cTylBj9Vm7SsxGsCj3bXS9XxKCbPoEkrzsdv83alXUC3A5gvq5nNOAqIK81EVvIal2-gwt_CyaACiQdTt5rXhEZp9eoTbphxXMwVcQ"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-lg text-primary mb-2 leading-snug">
+                  ZCGIS SkyEye® — Платформа БПЛА-мониторинга и 3D-моделирования
+                </h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                  БПЛА-аэрофотосъемка, LiDAR, DOM/DEM
+                </p>
+</div>
+</div>
+</article>
+<!-- Product 4: ZCGIS GeoAI® -->
+<article class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-outline-variant/40 flex flex-col">
+<div class="aspect-video w-full bg-primary-container relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Geospatial artificial intelligence neural network analyzing high-resolution satellite imagery, automatically detecting buildings, roads, and land-use changes with glowing cyan bounding boxes and vector polygons. Deep navy and white enterprise tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9w8X-97lJrur7Jion-YfuIeoqNZSjhL_ukmvxShcIt69l9YbWpiN6jRLZCN6ES_GYEiOtFsCLUZw9K9Rxfl1qfpDkooQ1SPzXi8niv_4f_M7IrkZ4nuL9r9bB3E14NpwhBdfiqCQEa6RwsQFQVz72wMtkc8iFPPh2qoX7PmivSzAAfknJni224dgR9iA9LJJ_edTBHQwEy34pqP-epsvFaeXN7WgU1IaPGPg6izWtLamP1snzGM_i56q0h_J8Mw"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-lg text-primary mb-2 leading-snug">
+                  ZCGIS GeoAI® — ИИ-аналитика на базе LLM
+                </h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                  DeepSeek геопространственный ИИ и автодешифрирование
+                </p>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 5. 3D Oblique Photogrammetry Preview & Latest Tech News -->
+<section class="bg-surface-container-lowest py-10 md:py-16" id="platform-3d">
+<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-12">
+<!-- 3D Oblique Photogrammetry Preview Card -->
+<div class="rounded-lg bg-primary-container text-on-primary overflow-hidden shadow-md">
+<div class="grid grid-cols-1 md:grid-cols-2 items-center">
+<div class="aspect-video md:aspect-auto md:h-full w-full relative">
+<img class="w-full h-full object-cover" data-alt="Detailed 3D oblique photogrammetry digital twin model of a modern urban district and infrastructure hub, rendered with crisp wireframe overlays and cyan measurement vectors against a deep navy background. Enterprise 3D WebGIS visualization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa7PNqffCPUlzX5gAH5SeO9fHzRFWPEbI0MfXtG6g0jp_xGPfpn0JKnt2SD6kHhhOkLIDQruMvMS6c9mvQfBZzwqv2cDVmP0A88klsaVMx2Vxgn6AhiU5PfoHy9QQZx-5jrFE3WzJzzIXhQk6ZBThQkEmh4WaDPdDKuxg3f9mKCYIC8Ta5BMjlIdwKlu6WRHcRoxUsLTlIcTmbAwjiyP3CyR-Lxo5B5M3TQqYFoPDHu36Jms8j8KdYOleW1SuwMA"/>
+</div>
+<div class="p-6 md:p-10">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary/60 text-secondary-container font-headline font-bold text-[11px] mb-3">
+<span class="material-symbols-outlined text-sm">3d_rotation</span>
+<span>3D WEBGIS</span>
+</div>
+<h2 class="font-headline font-extrabold text-xl md:text-2xl text-on-primary mb-3 leading-snug">
+                3D-моделирование и наклонная фотограмметрия
+              </h2>
+<p class="font-body text-sm text-inverse-on-surface/85 leading-relaxed mb-6">
+                Высокоточные цифровые двойники городов и промышленных объектов с поддержкой потоковой передачи данных в браузере.
+              </p>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-secondary-container text-on-secondary-fixed font-headline font-bold text-sm hover:bg-secondary hover:text-on-secondary transition-all active:scale-95" href="#lead-form">
+<span class="material-symbols-outlined text-lg">play_circle</span>
+<span>Открыть 3D-демо</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Latest Tech News -->
+<div id="news">
+<div class="mb-6">
+<span class="font-headline font-bold text-xs uppercase tracking-wider text-secondary block mb-1">Экспертиза</span>
+<h2 class="font-headline font-extrabold text-2xl md:text-3xl text-primary tracking-tight">Технологические новости ZCGIS</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- News Card 1 -->
+<article class="bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/40 flex flex-col">
+<div class="aspect-video w-full relative">
+<img class="w-full h-full object-cover" data-alt="Autonomous agricultural drone performing high-precision aerial mapping over green crop fields at sunrise, clean enterprise geospatial photography with subtle cyan telemetry data overlay." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxxoYvRg0TPNoPklz1RgnGrZjqLGFRXQo4Vcwbt-oP1wU97oXobC8DU1B1QqoWj2OpdkNPvNB3Aa8bHwWaXZbMQPVLCgT-VKavLtFIDLiCZaNhDxsFBWulI0xGsTBU0lLNmkI22rDHnDFY-czPGvhanvA8US2Zoimm3s_4N6FJUxA4ndPYiBMzr7eOOfAFzs4evJTdJKun61wAhHvxZRqVXafori0wXm_edCX2ShmYVNPcsgjYYMN3pZnsYgqScg"/>
+</div>
+<div class="p-5">
+<span class="font-label text-xs font-semibold text-secondary block mb-2">Агромониторинг · БПЛА</span>
+<h3 class="font-headline font-bold text-base md:text-lg text-primary leading-snug">
+                  Мониторинг сельхозугодий с помощью БПЛА
+                </h3>
+</div>
+</article>
+<!-- News Card 2 -->
+<article class="bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/40 flex flex-col">
+<div class="aspect-video w-full relative">
+<img class="w-full h-full object-cover" data-alt="Modern geospatial command center screen displaying AI-powered satellite image segmentation and natural language query interface for GIS analytics, deep navy and cyan UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtVH4L_c6opB0CDPXslOkzcX4Lg0SfcubPNEoXNPTbqGvtjUXThw8JRKGBclsVaPx6PSCUpP-OTUE_5_mlfJh6QL-2yNX_jp4c8pgmgNjDPF0_Xwlvm_zcxWCzA2SW7A-T6Vc1yX0RRT2KvBHsxKziHwfCKvbECiVVpcelgNUBCrXHKDhO0DE5UcvsZrcfL4uja7PrNB0sAz6dX5TinPj_TsBagQF4bqXzqWp9s-HECEgsbpt_-f7VJDAII7oR2g"/>
+</div>
+<div class="p-5">
+<span class="font-label text-xs font-semibold text-secondary block mb-2">GeoAI · DeepSeek</span>
+<h3 class="font-headline font-bold text-base md:text-lg text-primary leading-snug">
+                  Интеграция ИИ-моделей в геоинформационные сервисы
+                </h3>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Minimalist 4-Field Lead Form -->
+<section class="bg-surface-container-low py-10 md:py-16" id="lead-form">
+<div class="max-w-xl mx-auto px-4 md:px-8">
+<div class="bg-surface-container-lowest p-6 md:p-8 rounded-lg shadow-sm border border-outline-variant/40">
+<h2 class="font-headline font-extrabold text-xl md:text-2xl text-primary mb-2">Запросить расчёт проекта</h2>
+<p class="font-body text-sm text-on-surface-variant mb-6">
+            Оставьте заявку, и инженеры ZCGIS подготовят техническое предложение.
+          </p>
+<form class="space-y-4" id="inquiry-form">
+<div>
+<label class="block font-label text-xs font-semibold text-on-surface mb-1.5" for="name">Ваше имя</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface text-on-surface text-sm px-3.5 py-2.5 focus:border-secondary focus:ring-secondary" id="name" name="name" placeholder="Александр" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label text-xs font-semibold text-on-surface mb-1.5" for="company">Компания</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface text-on-surface text-sm px-3.5 py-2.5 focus:border-secondary focus:ring-secondary" id="company" name="company" placeholder="Название организации" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label text-xs font-semibold text-on-surface mb-1.5" for="contact">Telegram или Email</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface text-on-surface text-sm px-3.5 py-2.5 focus:border-secondary focus:ring-secondary" id="contact" name="contact" placeholder="@username или email@company.com" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label text-xs font-semibold text-on-surface mb-1.5" for="task">Описание задачи</label>
+<textarea class="w-full rounded-lg border-outline-variant bg-surface text-on-surface text-sm px-3.5 py-2.5 focus:border-secondary focus:ring-secondary" id="task" name="task" placeholder="Например: БПЛА-аэрофотосъемка 500 км² или внедрение 3D WebGIS" required="" rows="3"></textarea>
+</div>
+<button class="w-full py-3.5 px-6 rounded-lg bg-secondary-container text-on-secondary-fixed font-headline font-bold text-sm hover:bg-secondary hover:text-on-secondary transition-all active:scale-95 shadow-sm" type="submit">
+              Отправить запрос
+            </button>
+</form>
+<div class="hidden mt-4 p-3.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed text-sm font-medium text-center" id="form-success">
+            Запрос успешно отправлен. Мы свяжемся с вами в ближайшее время.
+          </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Dark Enterprise Footer (#0F294A) with generous bottom safe padding above sticky bar -->
+<footer class="bg-primary-container text-on-primary w-full pb-24 md:pb-12">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-primary">
+<div>
+<div class="flex items-center gap-2.5 mb-2">
+<span class="font-headline text-xl font-extrabold tracking-tight text-on-primary">ZCGIS</span>
+</div>
+<p class="font-body text-sm text-on-primary-container">Сиань, КНР — Штаб-квартира ZCGIS</p>
+</div>
+<div class="flex flex-wrap gap-x-6 gap-y-2">
+<a class="font-body text-sm text-on-primary-container hover:text-on-primary transition-colors duration-200" href="#solutions">Решения ГИС</a>
+<a class="font-body text-sm text-on-primary-container hover:text-on-primary transition-colors duration-200" href="#platform-3d">3D WebGIS</a>
+<a class="font-body text-sm text-on-primary-container hover:text-on-primary transition-colors duration-200" href="#trust">Квалификации Class-A</a>
+<a class="font-body text-sm text-on-primary-container hover:text-on-primary transition-colors duration-200" href="#news">Проекты в Центральной Азии</a>
+<a class="font-body text-sm text-on-primary-container hover:text-on-primary transition-colors duration-200" href="#lead-form">Политика конфиденциальности</a>
+<a class="font-body text-sm text-on-primary-container hover:text-on-primary transition-colors duration-200" href="#lead-form">Контакты</a>
+</div>
+</div>
+<div class="pt-6">
+<p class="font-body text-xs text-on-primary-container">
+          © 1999–2025 ZCGIS. Все права защищены. Сиань — Хаб Шёлкового пути.
+        </p>
+</div>
+</div>
+</footer>
+<!-- 7. Fixed Mobile Sticky Bottom Bar (40% Telegram + 60% Primary CTA) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 z-50 flex w-full h-14 shadow-lg">
+<a class="w-[40%] bg-secondary text-on-secondary flex items-center justify-center gap-1.5 font-headline font-bold text-xs tracking-tight active:opacity-90" href="https://t.me/" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-lg">send</span>
+<span>Telegram</span>
+</a>
+<a class="w-[60%] bg-secondary-container text-on-secondary-fixed flex items-center justify-center font-headline font-bold text-sm tracking-tight active:opacity-90" href="#lead-form">
+      Запросить расчет
+    </a>
+</div>
+<script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Language Toggle Pill
+    const langToggle = document.getElementById('lang-toggle');
+    langToggle.addEventListener('click', () => {
+      langToggle.textContent = langToggle.textContent.trim() === 'RU | EN' ? 'EN | RU' : 'RU | EN';
+    });
+
+    // Lead Form Submission Feedback
+    const inquiryForm = document.getElementById('inquiry-form');
+    const formSuccess = document.getElementById('form-success');
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.remove('hidden');
+      inquiryForm.reset();
+    });
+  </script>
+</body></html>

@@ -1,0 +1,30 @@
+{
+  "slug": "spacebase",
+  "order": 1,
+  "brand_name": "ZCGIS SpaceBase®",
+  "hero_image": "/images/spacebase-dashboard.jpg",
+  "tagline_ru": "Платформа пространственных данных (SDI)",
+  "tagline_zh": "企业级空间数据底座平台（SDI）",
+  "tagline_en": "Enterprise Spatial Data Infrastructure (SDI)",
+  "description_ru": "Двухъядерная архитектура: Центр ресурсов и Центр компетенций. Полная совместимость с OGC и СК-42 / СК-95 / WGS84.",
+  "description_zh": "资源中心+能力中心双核架构，支持私有化本地部署、OGC 全标准及 СК-42/СК-95/WGS84 无损投影。",
+  "description_en": "Dual-core SDI platform with on-premise sovereignty, OGC compliance, and lossless SK-42 / SK-95 / WGS84 projection.",
+  "specs": [
+    {
+      "param_ru": "Системы координат",
+      "param_zh": "支持坐标系",
+      "param_en": "Coordinate Systems",
+      "value_ru": "WGS84, CGCS2000, СК-42, СК-95 (без потерь точности)",
+      "value_zh": "WGS84、CGCS2000、СК-42、СК-95（无损高精度）",
+      "value_en": "WGS84, CGCS2000, SK-42, SK-95 (lossless precision)"
+    },
+    {
+      "param_ru": "Стандарты OGC",
+      "param_zh": "OGC 国际标准",
+      "param_en": "OGC Standards",
+      "value_ru": "WMS, WFS, WMTS, WCS, 3D Tiles",
+      "value_zh": "WMS、WFS、WMTS、WCS、3D Tiles",
+      "value_en": "WMS, WFS, WMTS, WCS, 3D Tiles"
+    }
+  ]
+}

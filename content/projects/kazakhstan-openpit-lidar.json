@@ -1,0 +1,15 @@
+{
+  "slug": "kazakhstan-openpit-lidar",
+  "published_date": "2026-03-10",
+  "image": "/images/demo-mine-oblique.jpg",
+  "product_tag": "ZCGIS SkyEye® · LiDAR",
+  "region_ru": "Казахстан · Горнодобывающая отрасль",
+  "region_zh": "哈萨克斯坦 · 矿业与基础设施",
+  "region_en": "Kazakhstan · Mining & Infrastructure",
+  "title_ru": "3D-маркшейдерский мониторинг и подсчет объемов открытого карьера",
+  "title_zh": "大型露天矿山实景三维测绘与高精度方量动态监测",
+  "title_en": "Open-Pit Mine 3D Photogrammetry & Volumetric Auditing",
+  "summary_ru": "Высокоточная БПЛА-аэрофотосъемка и лазерное сканирование бортов карьера с построением 3D Tiles в СК-42.",
+  "summary_zh": "采用低空无人机倾斜摄影与机载 LiDAR，构建 СК-42 坐标系下的 3D Tiles 数字孪生矿山。",
+  "summary_en": "High-precision UAV mapping and airborne LiDAR generating SK-42 3D Tiles for volumetric auditing."
+}

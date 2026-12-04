@@ -1,0 +1,373 @@
+# Pages CMS Configuration — ZCGIS Central Asia B2B Website
+# Connect this repository at https://app.pagescms.org for zero-code visual editing.
+
+media:
+  input: public/images/uploads
+  output: /images/uploads
+
+content:
+  - name: solutions
+    label: 行业解决方案 (Solutions / Решения)
+    type: collection
+    path: content/solutions
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [slug, title_ru, title_zh, order]
+      primary: title_zh
+      sort: [order]
+    fields:
+      - name: slug
+        label: URL Slug (e.g. agrisense)
+        type: string
+        required: true
+      - name: order
+        label: 排序权重
+        type: number
+        default: 1
+      - name: cover_image
+        label: 封面图 (推荐 16:9 WebP/JPG)
+        type: image
+        required: true
+      - name: title_ru
+        label: 标题 (Русский)
+        type: string
+        required: true
+      - name: title_zh
+        label: 标题 (中文)
+        type: string
+        required: true
+      - name: title_en
+        label: Title (English)
+        type: string
+        required: true
+      - name: summary_ru
+        label: 痛点与方案概述 (Русский)
+        type: text
+      - name: summary_zh
+        label: 痛点与方案概述 (中文)
+        type: text
+      - name: summary_en
+        label: Summary (English)
+        type: text
+      - name: roi_metrics
+        label: 量化 ROI 指标 (最多 3 项)
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: 数值 (e.g. 98.5%)
+            type: string
+          - name: label_ru
+            label: 说明 (RU)
+            type: string
+          - name: label_zh
+            label: 说明 (ZH)
+            type: string
+          - name: label_en
+            label: Label (EN)
+            type: string
+
+  - name: products
+    label: 核心产品 (Products / Продукты)
+    type: collection
+    path: content/products
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [slug, brand_name, tagline_ru, order]
+      primary: brand_name
+      sort: [order]
+    fields:
+      - name: slug
+        label: URL Slug (e.g. spacebase)
+        type: string
+        required: true
+      - name: order
+        label: 排序权重
+        type: number
+        default: 1
+      - name: brand_name
+        label: 产品品牌名 (e.g. ZCGIS SpaceBase®)
+        type: string
+        required: true
+      - name: hero_image
+        label: 产品界面主图
+        type: image
+        required: true
+      - name: tagline_ru
+        label: 一句话定位 (Русский)
+        type: string
+        required: true
+      - name: tagline_zh
+        label: 一句话定位 (中文)
+        type: string
+        required: true
+      - name: tagline_en
+        label: Tagline (English)
+        type: string
+        required: true
+      - name: description_ru
+        label: 详细描述 (Русский)
+        type: text
+      - name: description_zh
+        label: 详细描述 (中文)
+        type: text
+      - name: description_en
+        label: Description (English)
+        type: text
+      - name: specs
+        label: 技术规格参数表
+        type: object
+        list: true
+        fields:
+          - name: param_ru
+            label: 参数名 (RU)
+            type: string
+          - name: param_zh
+            label: 参数名 (ZH)
+            type: string
+          - name: param_en
+            label: Parameter (EN)
+            type: string
+          - name: value_ru
+            label: 参数值 (RU)
+            type: string
+          - name: value_zh
+            label: 参数值 (ZH)
+            type: string
+          - name: value_en
+            label: Value (EN)
+            type: string
+
+  - name: projects
+    label: 标杆项目 (Projects / Проекты)
+    type: collection
+    path: content/projects
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [slug, region_zh, title_ru, published_date]
+      primary: title_ru
+      sort: [published_date]
+    fields:
+      - name: slug
+        label: URL Slug
+        type: string
+        required: true
+      - name: published_date
+        label: 发布日期
+        type: date
+      - name: image
+        label: 项目实景图
+        type: image
+        required: true
+      - name: product_tag
+        label: 关联产品标签 (e.g. ZCGIS SkyEye® · LiDAR)
+        type: string
+      - name: region_ru
+        label: 区域与行业 (Русский)
+        type: string
+      - name: region_zh
+        label: 区域与行业 (中文)
+        type: string
+      - name: region_en
+        label: Region & Sector (English)
+        type: string
+      - name: title_ru
+        label: 项目标题 (Русский)
+        type: string
+        required: true
+      - name: title_zh
+        label: 项目标题 (中文)
+        type: string
+        required: true
+      - name: title_en
+        label: Project Title (English)
+        type: string
+        required: true
+      - name: summary_ru
+        label: 项目摘要 (Русский)
+        type: text
+      - name: summary_zh
+        label: 项目摘要 (中文)
+        type: text
+      - name: summary_en
+        label: Summary (English)
+        type: text
+
+  - name: news
+    label: 技术动态与资讯 (News / Новости)
+    type: collection
+    path: content/news
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{fields.slug}.md"
+    view:
+      fields: [date, tag, title_ru, title_zh]
+      primary: title_zh
+      sort: [date]
+    fields:
+      - name: slug
+        label: URL Slug
+        type: string
+        required: true
+      - name: date
+        label: 发布日期
+        type: date
+        required: true
+      - name: tag
+        label: 技术标签 (e.g. GeoAI® · DeepSeek LLM)
+        type: string
+      - name: cover_image
+        label: 文章配图
+        type: image
+      - name: title_ru
+        label: 文章标题 (Русский)
+        type: string
+        required: true
+      - name: title_zh
+        label: 文章标题 (中文)
+        type: string
+        required: true
+      - name: title_en
+        label: Article Title (English)
+        type: string
+        required: true
+      - name: excerpt_ru
+        label: 摘要 (Русский)
+        type: text
+      - name: excerpt_zh
+        label: 摘要 (中文)
+        type: text
+      - name: excerpt_en
+        label: Excerpt (English)
+        type: text
+      - name: body
+        label: 正文内容 (Markdown)
+        type: rich-text
+
+  - name: careers
+    label: 招纳贤士 (Careers / Карьера)
+    type: collection
+    path: content/careers
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [slug, location_zh, title_ru]
+      primary: title_zh
+    fields:
+      - name: slug
+        label: URL Slug
+        type: string
+        required: true
+      - name: location_ru
+        label: 工作地点 (RU)
+        type: string
+      - name: location_zh
+        label: 工作地点 (中文)
+        type: string
+      - name: location_en
+        label: Location (EN)
+        type: string
+      - name: title_ru
+        label: 岗位名称 (RU)
+        type: string
+        required: true
+      - name: title_zh
+        label: 岗位名称 (中文)
+        type: string
+        required: true
+      - name: title_en
+        label: Job Title (EN)
+        type: string
+        required: true
+      - name: summary_ru
+        label: 岗位职责 (RU)
+        type: text
+      - name: summary_zh
+        label: 岗位职责 (中文)
+        type: text
+      - name: summary_en
+        label: Role Summary (EN)
+        type: text
+
+  - name: resources
+    label: 白皮书与资料中心 (Resources / Ресурсы)
+    type: collection
+    path: content/resources
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [slug, category_zh, title_zh]
+      primary: title_zh
+    fields:
+      - name: slug
+        label: URL Slug
+        type: string
+        required: true
+      - name: category_ru
+        label: 分类 (RU)
+        type: string
+      - name: category_zh
+        label: 分类 (中文)
+        type: string
+      - name: category_en
+        label: Category (EN)
+        type: string
+      - name: title_ru
+        label: 文档标题 (RU)
+        type: string
+        required: true
+      - name: title_zh
+        label: 文档标题 (中文)
+        type: string
+        required: true
+      - name: title_en
+        label: Title (EN)
+        type: string
+        required: true
+      - name: summary_ru
+        label: 简介 (RU)
+        type: text
+      - name: summary_zh
+        label: 简介 (中文)
+        type: text
+      - name: summary_en
+        label: Description (EN)
+        type: text
+
+  - name: partners
+    label: 渠道与合作伙伴 (Partners / Партнерам)
+    type: collection
+    path: content/partners
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [slug, title_zh, title_ru]
+      primary: title_zh
+    fields:
+      - name: slug
+        label: URL Slug
+        type: string
+        required: true
+      - name: title_ru
+        label: 合作层级名称 (RU)
+        type: string
+        required: true
+      - name: title_zh
+        label: 合作层级名称 (中文)
+        type: string
+        required: true
+      - name: title_en
+        label: Partner Tier (EN)
+        type: string
+        required: true
+      - name: summary_ru
+        label: 面向对象 (RU)
+        type: text
+      - name: summary_zh
+        label: 面向对象 (中文)
+        type: text
+      - name: summary_en
+        label: Target Partner (EN)
+        type: text

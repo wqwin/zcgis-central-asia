@@ -1,0 +1,31 @@
+{
+  "slug": "agrisense",
+  "order": 1,
+  "cover_image": "/images/agrisense-hero.jpg",
+  "title_ru": "Цифровое земледелие и мониторинг сельхозугодий",
+  "title_zh": "数字农业与耕地遥感动态监测",
+  "title_en": "Precision Agriculture & Farmland Monitoring",
+  "summary_ru": "Инвентаризация обширных пахотных угодий Центральной Азии, контроль эффективности орошения и охрана сельхозугодий.",
+  "summary_zh": "面向中亚广袤耕地提供地块确权、NDVI 长势监测、灌溉分析与耕地非农化保护。",
+  "summary_en": "Large-scale arable land auditing, irrigation analytics, and 24/7 farmland protection across Central Asia.",
+  "roi_metrics": [
+    {
+      "value": "98.5%",
+      "label_ru": "Точность распознавания границ полей",
+      "label_zh": "农田地块边界 AI 自动识别精度",
+      "label_en": "Field boundary extraction accuracy"
+    },
+    {
+      "value": "10x",
+      "label_ru": "Быстрее традиционной геодезии",
+      "label_zh": "相较传统人工测绘效率提升倍数",
+      "label_en": "Faster than traditional field surveying"
+    },
+    {
+      "value": "24/7",
+      "label_ru": "Динамический контроль нецелевого использования земель",
+      "label_zh": "耕地非农化与违规占地动态监管",
+      "label_en": "Dynamic monitoring against unauthorized land use"
+    }
+  ]
+}

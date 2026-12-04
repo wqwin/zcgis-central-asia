@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>ZCGIS — Онлайн-демо WebGIS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#002367",
+            "surface-bright": "#f7fafd",
+            "secondary-fixed": "#c6e7ff",
+            "surface-dim": "#d7dadd",
+            "surface": "#f7fafd",
+            "on-background": "#181c1e",
+            "outline-variant": "#c4c6cf",
+            "tertiary": "#00113b",
+            "secondary": "#00658d",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#5f8aff",
+            "primary-fixed": "#d5e3ff",
+            "surface-container-low": "#f1f4f7",
+            "surface-container": "#ebeef1",
+            "outline": "#74777f",
+            "on-surface": "#181c1e",
+            "surface-container-highest": "#e0e3e6",
+            "on-tertiary-fixed-variant": "#003ea8",
+            "on-primary-container": "#7a91b7",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#004c6b",
+            "surface-container-high": "#e5e8eb",
+            "background": "#f7fafd",
+            "on-secondary-container": "#004a69",
+            "inverse-primary": "#b0c8f1",
+            "on-primary-fixed": "#001b3b",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#b0c8f1",
+            "surface-variant": "#e0e3e6",
+            "tertiary-fixed": "#dbe1ff",
+            "on-surface-variant": "#44474e",
+            "secondary-fixed-dim": "#83cfff",
+            "surface-tint": "#485f83",
+            "primary": "#00142f",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#001e2d",
+            "on-primary-fixed-variant": "#30476a",
+            "secondary-container": "#3dbeff",
+            "inverse-on-surface": "#eef1f4",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#b4c5ff",
+            "primary-container": "#0f294a",
+            "on-tertiary-fixed": "#00174b",
+            "inverse-surface": "#2d3133"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Montserrat"
+            ],
+            "display": [
+              "Montserrat"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    html, body {
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-primary text-on-primary font-body h-dvh w-full overflow-hidden flex flex-col select-none">
+<!-- 1. COMPACT MOBILE CONTROL HEADER -->
+<header class="relative z-40 w-full bg-primary-container/95 backdrop-blur-md shadow-md shrink-0">
+<!-- Top Row -->
+<div class="flex items-center justify-between px-3 py-2.5 gap-2">
+<a class="flex items-center gap-1 text-xs font-medium text-inverse-on-surface hover:text-secondary-container transition-colors whitespace-nowrap shrink-0" href="#">
+<span>← На главную</span>
+</a>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="w-6 h-6 rounded bg-secondary-container/20 border border-secondary-container/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="public">public</span>
+</div>
+<span class="font-headline font-extrabold text-base tracking-tight text-on-primary">ZCGIS</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-secondary-container text-primary font-headline font-bold text-xs whitespace-nowrap shrink-0 shadow-sm active:scale-95 transition-transform" type="button">
+        Запросить проект
+      </button>
+</div>
+<!-- Second Compact Row: Pill Tab Switcher -->
+<div class="px-3 pb-2.5">
+<div class="flex items-center p-1 rounded-full bg-primary/70 border border-on-primary-container/25">
+<button class="flex-1 py-1.5 px-3 rounded-full bg-secondary-container text-primary font-headline font-bold text-xs text-center whitespace-nowrap transition-all" id="tab-skyeye" onclick="switchDemo('skyeye')" type="button">
+          SkyEye® (Рудник)
+        </button>
+<button class="flex-1 py-1.5 px-3 rounded-full text-inverse-on-surface/80 hover:text-on-primary font-headline font-semibold text-xs text-center whitespace-nowrap transition-all" id="tab-agrisense" onclick="switchDemo('agrisense')" type="button">
+          AgriSense® (Агро)
+        </button>
+</div>
+</div>
+</header>
+<!-- 2. FULL-VIEWPORT LIGHTWEIGHT 2D SATELLITE SWIPE CANVAS -->
+<main class="relative flex-1 w-full overflow-hidden bg-primary cursor-ew-resize" id="swipe-canvas">
+<!-- Left Half Base Layer: Optical Satellite / DOM -->
+<div class="absolute inset-0 w-full h-full">
+<img alt="Оптический ортофотоплан карьера" class="w-full h-full object-cover object-center pointer-events-none" src="https://lh3.googleusercontent.com/aida/ALJJyrAPvVJEdgh02JrR6jgmeljq9NCBh8Z8Ij2ax-tenDP_vshNIzQs1wwPKlnoKtSjemTwAGK211GxZol4hIfEqQ6WX3yU1zmRyEfyPlb-szidbJ1Id6dsXNynhpTmRtXQss72Nv0XAR8LtIaaU4BcbfN9CMhokXbzH78xoVDrNbZ0dElXH52kPkois2Z-LAorHVGVjpF33tQ9amKkf7xJ643ZEpVjrL68vqXi2imYuQcT"/>
+<div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-primary/75 backdrop-blur-sm border border-on-primary-container/30 text-[11px] font-medium text-on-primary pointer-events-none">
+        Ортофото / DOM
+      </div>
+</div>
+<!-- Right Half Clipped Layer: DEM / LiDAR -->
+<div class="absolute inset-0 w-full h-full" id="right-layer" style="clip-path: inset(0 0 0 50%);">
+<img alt="ЦМР и облако точек LiDAR" class="w-full h-full object-cover object-center pointer-events-none" src="https://lh3.googleusercontent.com/aida/ALJJyrCJKjti5al_4ITWXkXyvyWsLM2DSm7yKfm6Y46kuN66TpOsiYp95bPbdK4Wphe3FoM67PMJ7ct9cueB50TOH3IU-N2eSj1NsyumezByzHE9FWpq-X0qnYjrhrR_TNgp3IrIEnRL7v2v08U-FbSARJ7mLL4CCV_dkssSGx_Dw1lBzezmJWyUVIkJxAzzALMun14BglpcgTkI8OSDfy8y_5qMS_xgMS2hxhfdL0CTkof5"/>
+<div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-primary/75 backdrop-blur-sm border border-secondary-container/40 text-[11px] font-medium text-secondary-container pointer-events-none">
+        ЦМР / LiDAR
+      </div>
+</div>
+<!-- Vertical Split-Screen Swipe Divider -->
+<div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 bg-secondary-container shadow-[0_0_12px_rgba(61,190,255,0.8)] z-20 pointer-events-none" id="swipe-divider">
+<!-- Touch-friendly circular cyan slider handle -->
+<div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-secondary-container text-primary shadow-lg border-2 border-on-primary flex items-center justify-center font-bold text-base pointer-events-auto cursor-ew-resize">
+        ↔
+      </div>
+</div>
+<!-- Prominent On-Demand 3D Load Overlay Button -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none z-20 px-4" id="load-3d-overlay">
+<button class="pointer-events-auto flex flex-col items-center gap-1 px-5 py-3.5 rounded-xl bg-primary-container/90 backdrop-blur-md border border-secondary-container/60 shadow-2xl active:scale-95 transition-all max-w-[300px]" id="load-3d-btn" onclick="load3DModel()" type="button">
+<div class="flex items-center gap-2 text-secondary-container">
+<span class="material-symbols-outlined text-xl" data-icon="view_in_ar">view_in_ar</span>
+<span class="font-headline font-bold text-sm text-on-primary whitespace-nowrap" id="load-3d-label">Загрузить 3D-модель (15 МБ)</span>
+</div>
+<span class="text-[11px] text-inverse-on-surface/80 font-normal">Оптимизировано для мобильных сетей</span>
+</button>
+</div>
+<!-- Compact Floating HUD Badge -->
+<div class="absolute bottom-4 left-3 right-3 flex items-center justify-between gap-2 z-20 pointer-events-none">
+<div class="px-2.5 py-1.5 rounded-lg bg-primary/85 backdrop-blur-md border border-on-primary-container/30 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-sm" data-icon="my_location">my_location</span>
+<div class="flex flex-col leading-tight">
+<span class="text-[10px] font-semibold text-secondary-container uppercase tracking-wider">WGS84 / СК-42</span>
+<span class="text-[11px] font-mono text-on-primary" id="hud-coords">43.2567° N, 76.9286° E</span>
+</div>
+</div>
+<div class="px-2.5 py-1.5 rounded-lg bg-primary/85 backdrop-blur-md border border-on-primary-container/30 flex flex-col items-end justify-center">
+<span class="text-[10px] font-medium text-on-primary mb-1">100 м</span>
+<div class="w-14 h-1.5 border-x-2 border-b-2 border-secondary-container"></div>
+</div>
+</div>
+</main>
+<!-- 3. COLLAPSIBLE BOTTOM SLIDE-UP LAYER DRAWER -->
+<section class="relative z-30 w-full bg-primary-container/90 backdrop-blur-md rounded-t-xl shadow-[0_-8px_24px_rgba(0,0,0,0.4)] shrink-0 transition-all duration-300" id="layer-drawer">
+<!-- Drag Handle Pill & Header -->
+<button class="w-full pt-2 pb-2.5 px-4 flex flex-col items-center focus:outline-none" onclick="toggleDrawer()" type="button">
+<div class="w-10 h-1 rounded-full bg-on-primary-container/50 mb-2"></div>
+<div class="w-full flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-lg" data-icon="layers">layers</span>
+<span class="font-headline font-bold text-sm text-on-primary">Слои ГИС (4)</span>
+</div>
+<span class="material-symbols-outlined text-inverse-on-surface text-xl transition-transform duration-300" data-icon="keyboard_arrow_down" id="drawer-chevron">keyboard_arrow_down</span>
+</div>
+</button>
+<!-- Layer Toggles List -->
+<div class="px-4 pb-4 space-y-2 overflow-hidden transition-all duration-300 max-h-64" id="drawer-content">
+<!-- Layer 1: 3D Tiles -->
+<label class="flex items-center justify-between py-2 px-3 rounded-lg bg-primary/50 border border-on-primary-container/20 cursor-pointer">
+<span class="text-xs font-medium text-on-primary">3D Tiles</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="relative w-9 h-5 bg-surface-container-highest/30 rounded-full peer peer-checked:bg-secondary-container transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+</label>
+<!-- Layer 2: ЦМР / DEM -->
+<label class="flex items-center justify-between py-2 px-3 rounded-lg bg-primary/50 border border-on-primary-container/20 cursor-pointer">
+<span class="text-xs font-medium text-on-primary">ЦМР / DEM</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="relative w-9 h-5 bg-surface-container-highest/30 rounded-full peer peer-checked:bg-secondary-container transition-colors after:content-[''] after:top-0.5 after:left-0.5 after:bg-on-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+</label>
+<!-- Layer 3: Ортофото / DOM -->
+<label class="flex items-center justify-between py-2 px-3 rounded-lg bg-primary/50 border border-on-primary-container/20 cursor-pointer">
+<span class="text-xs font-medium text-on-primary">Ортофото / DOM</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="relative w-9 h-5 bg-surface-container-highest/30 rounded-full peer peer-checked:bg-secondary-container transition-colors after:content-[''] after:top-0.5 after:left-0.5 after:bg-on-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+</label>
+<!-- Layer 4: Облако точек LiDAR -->
+<label class="flex items-center justify-between py-2 px-3 rounded-lg bg-primary/50 border border-on-primary-container/20 cursor-pointer">
+<span class="text-xs font-medium text-on-primary">Облако точек LiDAR</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="relative w-9 h-5 bg-surface-container-highest/30 rounded-full peer peer-checked:bg-secondary-container transition-colors after:content-[''] after:top-0.5 after:left-0.5 after:bg-on-primary after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+</label>
+</div>
+</section>
+<script>
+    // 1. Vertical Split-Screen Swipe Logic
+    const canvas = document.getElementById('swipe-canvas');
+    const rightLayer = document.getElementById('right-layer');
+    const divider = document.getElementById('swipe-divider');
+    let isDragging = false;
+
+    function updateSwipe(clientX) {
+      const rect = canvas.getBoundingClientRect();
+      let x = clientX - rect.left;
+      x = Math.max(0, Math.min(x, rect.width));
+      const percent = (x / rect.width) * 100;
+      rightLayer.style.clipPath = `inset(0 0 0 ${percent}%)`;
+      divider.style.left = `${percent}%`;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('#load-3d-btn')) return;
+      isDragging = true;
+      updateSwipe(e.clientX);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      updateSwipe(e.clientX);
+    });
+
+    window.addEventListener('pointerup', () => {
+      isDragging = false;
+    });
+
+    // 2. Demo Tab Switcher
+    function switchDemo(demo) {
+      const skyeyeTab = document.getElementById('tab-skyeye');
+      const agriTab = document.getElementById('tab-agrisense');
+      const coords = document.getElementById('hud-coords');
+
+      if (demo === 'skyeye') {
+        skyeyeTab.className = 'flex-1 py-1.5 px-3 rounded-full bg-secondary-container text-primary font-headline font-bold text-xs text-center whitespace-nowrap transition-all';
+        agriTab.className = 'flex-1 py-1.5 px-3 rounded-full text-inverse-on-surface/80 hover:text-on-primary font-headline font-semibold text-xs text-center whitespace-nowrap transition-all';
+        coords.textContent = '43.2567° N, 76.9286° E';
+      } else {
+        agriTab.className = 'flex-1 py-1.5 px-3 rounded-full bg-secondary-container text-primary font-headline font-bold text-xs text-center whitespace-nowrap transition-all';
+        skyeyeTab.className = 'flex-1 py-1.5 px-3 rounded-full text-inverse-on-surface/80 hover:text-on-primary font-headline font-semibold text-xs text-center whitespace-nowrap transition-all';
+        coords.textContent = '42.8746° N, 74.5698° E';
+      }
+    }
+
+    // 3. On-Demand 3D Load Simulation
+    function load3DModel() {
+      const label = document.getElementById('load-3d-label');
+      const overlay = document.getElementById('load-3d-overlay');
+      label.textContent = 'Загрузка 3D Tiles...';
+      setTimeout(() => {
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => overlay.style.display = 'none', 300);
+      }, 900);
+    }
+
+    // 4. Collapsible Bottom Drawer
+    let drawerOpen = true;
+    function toggleDrawer() {
+      const content = document.getElementById('drawer-content');
+      const chevron = document.getElementById('drawer-chevron');
+      drawerOpen = !drawerOpen;
+      if (drawerOpen) {
+        content.style.maxHeight = '16rem';
+        content.style.paddingBottom = '1rem';
+        chevron.style.transform = 'rotate(0deg)';
+      } else {
+        content.style.maxHeight = '0px';
+        content.style.paddingBottom = '0px';
+        chevron.style.transform = 'rotate(180deg)';
+      }
+    }
+  </script>
+</body></html>

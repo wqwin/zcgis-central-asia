@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZCGIS SpaceBase® — Платформа пространственных данных</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#f7fafd",
+            "on-secondary-fixed-variant": "#004c6b",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "outline": "#74777f",
+            "on-tertiary-fixed-variant": "#003ea8",
+            "secondary": "#00658d",
+            "on-surface-variant": "#44474e",
+            "primary": "#00142f",
+            "surface-variant": "#e0e3e6",
+            "tertiary": "#00113b",
+            "on-tertiary-container": "#5f8aff",
+            "surface-dim": "#d7dadd",
+            "on-primary-fixed-variant": "#30476a",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#00174b",
+            "tertiary-container": "#002367",
+            "surface-container-high": "#e5e8eb",
+            "on-secondary-fixed": "#001e2d",
+            "primary-fixed": "#d5e3ff",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#b0c8f1",
+            "on-background": "#181c1e",
+            "tertiary-fixed": "#dbe1ff",
+            "on-primary-container": "#7a91b7",
+            "on-surface": "#181c1e",
+            "primary-container": "#0f294a",
+            "inverse-surface": "#2d3133",
+            "outline-variant": "#c4c6cf",
+            "tertiary-fixed-dim": "#b4c5ff",
+            "secondary-fixed-dim": "#83cfff",
+            "inverse-primary": "#b0c8f1",
+            "surface-container": "#ebeef1",
+            "surface": "#f7fafd",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#004a69",
+            "on-primary-fixed": "#001b3b",
+            "surface-container-low": "#f1f4f7",
+            "surface-tint": "#485f83",
+            "secondary-fixed": "#c6e7ff",
+            "on-primary": "#ffffff",
+            "secondary-container": "#3dbeff",
+            "surface-container-highest": "#e0e3e6",
+            "error": "#ba1a1a",
+            "background": "#f7fafd",
+            "inverse-on-surface": "#eef1f4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Montserrat"
+            ],
+            "display": [
+              "Montserrat"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+<!-- 1. Compact Sticky Mobile Header -->
+<header class="sticky top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 h-16">
+<a class="flex items-center gap-2.5 group" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container text-secondary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-xl" data-icon="public">public</span>
+</span>
+<span class="font-headline text-xl font-extrabold tracking-tight text-primary">ZCGIS</span>
+</a>
+<nav class="hidden md:flex items-center gap-6 font-headline font-semibold text-sm tracking-tight">
+<a class="text-secondary font-bold pb-1" href="#">Решения</a>
+<a class="text-on-surface-variant font-medium whitespace-nowrap hover:text-secondary transition-colors duration-200" href="#">Платформа 3D</a>
+<a class="text-on-surface-variant font-medium whitespace-nowrap hover:text-secondary transition-colors duration-200" href="#">Проекты</a>
+<a class="text-on-surface-variant font-medium whitespace-nowrap hover:text-secondary transition-colors duration-200" href="#">Квалификации</a>
+<a class="text-on-surface-variant font-medium whitespace-nowrap hover:text-secondary transition-colors duration-200" href="#">О компании</a>
+<a class="text-on-surface-variant font-medium whitespace-nowrap hover:text-secondary transition-colors duration-200" href="#">Контакты</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low text-primary font-headline font-semibold text-xs tracking-tight border border-outline-variant/60 hover:bg-surface-container transition-colors" id="lang-toggle" type="button">
+          RU | EN
+        </button>
+<button aria-label="Открыть меню" class="md:hidden w-10 h-10 rounded-lg flex items-center justify-center text-primary hover:bg-surface-container-low active:scale-95 transition-all" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined text-2xl" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Drawer -->
+<div class="hidden md:hidden bg-surface-container-lowest border-t border-outline-variant/40 px-4 py-4 space-y-2 shadow-md" id="mobile-drawer">
+<a class="block px-3 py-2.5 rounded-lg bg-primary-fixed/40 text-primary font-headline font-semibold text-sm" href="#">Решения</a>
+<a class="block px-3 py-2.5 rounded-lg text-on-surface-variant font-headline font-medium text-sm hover:bg-surface-container-low" href="#">Платформа 3D</a>
+<a class="block px-3 py-2.5 rounded-lg text-on-surface-variant font-headline font-medium text-sm hover:bg-surface-container-low" href="#">Проекты</a>
+<a class="block px-3 py-2.5 rounded-lg text-on-surface-variant font-headline font-medium text-sm hover:bg-surface-container-low" href="#">Квалификации</a>
+<a class="block px-3 py-2.5 rounded-lg text-on-surface-variant font-headline font-medium text-sm hover:bg-surface-container-low" href="#">О компании</a>
+<a class="block px-3 py-2.5 rounded-lg text-on-surface-variant font-headline font-medium text-sm hover:bg-surface-container-low" href="#">Контакты</a>
+</div>
+</header>
+<!-- Compact Breadcrumb -->
+<div class="bg-surface-container-low/80 border-b border-outline-variant/40">
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-2.5">
+<nav aria-label="Хлебные крошки" class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium overflow-x-auto whitespace-nowrap">
+<a class="hover:text-secondary transition-colors" href="#">Главная</a>
+<span class="text-outline">/</span>
+<a class="hover:text-secondary transition-colors" href="#">Продукты</a>
+<span class="text-outline">/</span>
+<span class="text-primary font-semibold">SpaceBase®</span>
+</nav>
+</div>
+</div>
+<main>
+<!-- 2. Stacked Mobile Product Hero (Image Above Text) -->
+<section class="bg-surface-container-lowest py-6 md:py-10">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="flex flex-col gap-6">
+<!-- Top Visual: 16:9 Enterprise GIS Dashboard -->
+<div class="w-full aspect-video rounded-lg overflow-hidden bg-primary-container shadow-md border border-outline-variant/40">
+<img class="w-full h-full object-cover" data-alt="A high-precision enterprise GIS desktop and web dashboard interface displaying a 3D urban digital twin with glowing cyan cadastral parcel boundaries, detailed volumetric city buildings, and high-resolution satellite orthophoto layers. The interface features clean dark navy panels, crisp white typography, and technical coordinate readouts in a modern light-mode and navy geospatial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2086IuPgLi82OVP_Xery9yjQ4EO-6-v3sr0TdRDFSCpa8qzItAnhhY6jdNETuK5ts7RJVTr-2_p1_Cnh0-8sy81VG508EGiQ_V-W3ffgSTfRB-MY6up8AJl_3ateh5y0T1yVg_ti7uMAjUf8fPZn1CaeY-VWAXKmjaVBxeBIybo2Ki8Kjbp9kPdVItuSyDDf6J4x1cpwHkZhPcq_8QI8MgxQOsU4O8yhlVK6vySYhzERjzEHmvRI4FX9aCbnZtA"/>
+</div>
+<!-- Below Visual: Product Identity & CTAs -->
+<div class="flex flex-col items-start gap-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-fixed/60 text-on-secondary-fixed-variant font-label font-semibold text-xs leading-snug">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Двойное ядро: Центр ресурсов + Центр компетенций
+            </span>
+<h1 class="font-headline text-[26px] md:text-4xl font-extrabold text-primary tracking-tight leading-tight">
+              ZCGIS SpaceBase®
+            </h1>
+<p class="font-body text-base text-on-surface-variant leading-relaxed">
+              Корпоративная платформа пространственных данных (SDI) для Центральной Азии.
+            </p>
+<!-- Wrapping Compact Feature Tags -->
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label font-medium text-xs border border-outline-variant/50">
+                Локальное развертывание
+              </span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label font-medium text-xs border border-outline-variant/50">
+                СК-42 / СК-95 / WGS84
+              </span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label font-medium text-xs border border-outline-variant/50">
+                Стандарт OGC
+              </span>
+</div>
+<!-- Vertically Stacked Full-Width CTA Buttons -->
+<div class="w-full flex flex-col sm:flex-row gap-3 pt-2">
+<a class="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-secondary-container text-primary font-headline font-bold text-sm text-center shadow-sm hover:bg-secondary hover:text-on-secondary active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" href="#lead-form">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+<span>Скачать спецификацию (PDF)</span>
+</a>
+<a class="w-full sm:w-auto px-6 py-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-primary font-headline font-semibold text-sm text-center hover:bg-surface-container-low active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" href="#lead-form">
+<span class="material-symbols-outlined text-lg" data-icon="play_circle">play_circle</span>
+<span>Заказать демонстрацию</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Collapsible Mobile Specification Accordion Cards -->
+<section class="bg-surface-container-low py-8 md:py-12">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="mb-5">
+<h2 class="font-headline text-xl md:text-2xl font-bold text-primary tracking-tight">
+            Технические характеристики
+          </h2>
+</div>
+<div class="flex flex-col gap-3" id="specs-accordion">
+<!-- Card 1 (Expanded) -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant/50 overflow-hidden shadow-sm">
+<button aria-expanded="true" class="accordion-trigger w-full flex items-center justify-between gap-3 px-4 py-4 text-left" type="button">
+<span class="font-headline font-bold text-sm text-primary">Системы координат</span>
+<span class="material-symbols-outlined text-secondary transition-transform duration-200 rotate-180" data-icon="expand_more">expand_more</span>
+</button>
+<div class="accordion-content px-4 pb-4 pt-0 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/30">
+<p class="pt-3">WGS84, CGCS2000, СК-42, СК-95 (без потерь точности)</p>
+</div>
+</div>
+<!-- Card 2 (Expanded) -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant/50 overflow-hidden shadow-sm">
+<button aria-expanded="true" class="accordion-trigger w-full flex items-center justify-between gap-3 px-4 py-4 text-left" type="button">
+<span class="font-headline font-bold text-sm text-primary">Стандарты OGC</span>
+<span class="material-symbols-outlined text-secondary transition-transform duration-200 rotate-180" data-icon="expand_more">expand_more</span>
+</button>
+<div class="accordion-content px-4 pb-4 pt-0 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/30">
+<p class="pt-3">WMS, WFS, WMTS, WCS, 3D Tiles</p>
+</div>
+</div>
+<!-- Card 3 (Collapsed) -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant/50 overflow-hidden shadow-sm">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between gap-3 px-4 py-4 text-left" type="button">
+<span class="font-headline font-bold text-sm text-primary">Режим развертывания</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+<div class="accordion-content hidden px-4 pb-4 pt-0 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/30">
+<p class="pt-3">Закрытый контур / Локальный сервер заказчика (суверенитет данных)</p>
+</div>
+</div>
+<!-- Card 4 (Collapsed) -->
+<div class="rounded-lg bg-surface-container-lowest border border-outline-variant/50 overflow-hidden shadow-sm">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between gap-3 px-4 py-4 text-left" type="button">
+<span class="font-headline font-bold text-sm text-primary">Форматы данных</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200" data-icon="expand_more">expand_more</span>
+</button>
+<div class="accordion-content hidden px-4 pb-4 pt-0 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/30">
+<p class="pt-3">OSGB, 3D Tiles, LAS (LiDAR), DOM/DEM, Shapefile/GeoJSON</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. 4-Card Core Sub-modules Vertical Stack -->
+<section class="bg-surface-container-lowest py-8 md:py-12">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="mb-5">
+<h2 class="font-headline text-xl md:text-2xl font-bold text-primary tracking-tight">
+            Ключевые модули
+          </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+<!-- Module 1 -->
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-4">
+<div class="w-11 h-11 rounded-lg bg-primary-container text-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="map">map</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-sm text-primary">Единая карта мониторинга</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Сводная визуализация слоёв и телеметрии в реальном времени</p>
+</div>
+</div>
+<!-- Module 2 -->
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-4">
+<div class="w-11 h-11 rounded-lg bg-primary-container text-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="layers">layers</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-sm text-primary">Кадастр и регистрация прав</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Учёт земельных участков, границ и правовых обременений</p>
+</div>
+</div>
+<!-- Module 3 -->
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-4">
+<div class="w-11 h-11 rounded-lg bg-primary-container text-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="view_in_ar">view_in_ar</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-sm text-primary">3D-анализ городской среды</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Трёхмерное моделирование застройки, инсоляции и видимости</p>
+</div>
+</div>
+<!-- Module 4 -->
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-4">
+<div class="w-11 h-11 rounded-lg bg-primary-container text-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-sm text-primary">ИИ-поиск на базе GeoAI</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Автоматическое распознавание изменений по космоснимкам</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Minimalist 4-Field Lead Form -->
+<section class="bg-surface-container-low py-8 md:py-12" id="lead-form">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="max-w-xl mx-auto bg-surface-container-lowest rounded-lg p-5 md:p-8 border border-outline-variant/50 shadow-sm">
+<h2 class="font-headline text-xl font-bold text-primary tracking-tight mb-1.5">
+            Запросить расчёт и демонстрацию
+          </h2>
+<p class="text-sm text-on-surface-variant mb-5">
+            Подготовим техническое предложение под вашу инфраструктуру.
+          </p>
+<form class="space-y-3.5" id="inquiry-form">
+<div>
+<label class="block text-xs font-semibold text-primary mb-1" for="lead-name">Ваше имя</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface text-sm text-on-surface placeholder:text-outline focus:border-secondary focus:ring-secondary" id="lead-name" placeholder="Например, Азамат Сериков" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-primary mb-1" for="lead-company">Компания</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface text-sm text-on-surface placeholder:text-outline focus:border-secondary focus:ring-secondary" id="lead-company" placeholder="Название организации или ведомства" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-primary mb-1" for="lead-contact">Telegram или Email</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface text-sm text-on-surface placeholder:text-outline focus:border-secondary focus:ring-secondary" id="lead-contact" placeholder="@username или name@company.kz" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-primary mb-1" for="lead-task">Описание задачи</label>
+<textarea class="w-full rounded-lg border-outline-variant bg-surface text-sm text-on-surface placeholder:text-outline focus:border-secondary focus:ring-secondary" id="lead-task" placeholder="Кратко опишите объём данных, требования к контуру и сроки" rows="3"></textarea>
+</div>
+<button class="w-full py-3.5 px-6 rounded-lg bg-secondary-container text-primary font-headline font-bold text-sm hover:bg-secondary hover:text-on-secondary active:scale-95 transition-all duration-200 shadow-sm" type="submit">
+              Отправить запрос
+            </button>
+</form>
+<div class="hidden mt-4 p-3.5 rounded-lg bg-secondary-fixed/50 text-on-secondary-fixed-variant text-sm font-medium" id="form-success">
+            Запрос принят. Инженер ZCGIS свяжется с вами в ближайшее время.
+          </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Dark Enterprise Footer -->
+<footer class="bg-primary-container text-on-primary w-full border-t border-primary pb-24 md:pb-12">
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 py-10">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-primary text-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-xl" data-icon="public">public</span>
+</span>
+<span class="font-headline text-xl font-extrabold tracking-tight text-on-primary">ZCGIS</span>
+</div>
+<div class="space-y-1.5 text-sm text-inverse-on-surface">
+<p class="font-medium text-on-primary">Сиань, провинция Шэньси, КНР · Группа компаний ZCGIS</p>
+<p class="text-xs text-on-primary-container">
+            Опыт в геоинформатике с 1999 года · Квалификация Class-A по геодезии и картографии
+          </p>
+</div>
+<div class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-on-primary-container">
+<a class="hover:text-on-primary transition-colors" href="#">Решения ГИС</a>
+<a class="hover:text-on-primary transition-colors" href="#">3D WebGIS</a>
+<a class="hover:text-on-primary transition-colors" href="#">Квалификации Class-A</a>
+<a class="hover:text-on-primary transition-colors" href="#">Проекты в Центральной Азии</a>
+<a class="hover:text-on-primary transition-colors" href="#">Политика конфиденциальности</a>
+<a class="hover:text-on-primary transition-colors" href="#">Контакты</a>
+</div>
+<div class="pt-4 border-t border-primary/60 text-xs text-on-primary-container">
+          © 1999–2025 ZCGIS. Все права защищены. Сиань — Хаб Шёлкового пути.
+        </div>
+</div>
+</div>
+</footer>
+<!-- 6. Fixed Mobile Sticky Bottom Conversion Bar -->
+<div class="fixed bottom-0 inset-x-0 z-50 md:hidden flex w-full h-14 shadow-lg">
+<a class="w-2/5 bg-secondary text-on-secondary font-headline font-bold text-sm flex items-center justify-center gap-1.5 active:opacity-90 transition-opacity" href="https://t.me/" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-lg" data-icon="send">send</span>
+<span>Telegram</span>
+</a>
+<a class="w-3/5 bg-secondary-container text-primary font-headline font-bold text-sm flex items-center justify-center active:opacity-90 transition-opacity" href="#lead-form">
+<span>Запросить расчет</span>
+</a>
+</div>
+<script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    if (menuBtn && mobileDrawer) {
+      menuBtn.addEventListener('click', () => {
+        mobileDrawer.classList.toggle('hidden');
+      });
+    }
+
+    // Accordion toggle
+    document.querySelectorAll('.accordion-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+        btn.setAttribute('aria-expanded', String(!isExpanded));
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+
+    // Form submit feedback
+    const inquiryForm = document.getElementById('inquiry-form');
+    const formSuccess = document.getElementById('form-success');
+    if (inquiryForm && formSuccess) {
+      inquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formSuccess.classList.remove('hidden');
+        inquiryForm.reset();
+      });
+    }
+  </script>
+</body></html>

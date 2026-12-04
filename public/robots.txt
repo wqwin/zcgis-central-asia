@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Yandex & Google Sitemaps
+Sitemap: https://zcgis-ca.com/sitemap-index.xml
+Host: zcgis-ca.com

@@ -1,0 +1,128 @@
+# Decap CMS Configuration (Production Git Backend)
+# Pairs with .pages.yml (Pages CMS) — both manage the exact same content/ collections.
+backend:
+  name: github
+  repo: your-org/zcgis-central-asia
+  branch: main
+
+local_backend: true
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "solutions"
+    label: "行业解决方案 (Solutions)"
+    folder: "content/solutions"
+    format: "json"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "封面图", name: "cover_image", widget: "image" }
+      - { label: "标题 (RU)", name: "title_ru", widget: "string" }
+      - { label: "标题 (中文)", name: "title_zh", widget: "string" }
+      - { label: "Title (EN)", name: "title_en", widget: "string" }
+      - { label: "概述 (RU)", name: "summary_ru", widget: "text" }
+      - { label: "概述 (中文)", name: "summary_zh", widget: "text" }
+      - { label: "Summary (EN)", name: "summary_en", widget: "text" }
+
+  - name: "products"
+    label: "核心产品 (Products)"
+    folder: "content/products"
+    format: "json"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "品牌名", name: "brand_name", widget: "string" }
+      - { label: "产品主图", name: "hero_image", widget: "image" }
+      - { label: "定位 (RU)", name: "tagline_ru", widget: "string" }
+      - { label: "定位 (中文)", name: "tagline_zh", widget: "string" }
+      - { label: "Tagline (EN)", name: "tagline_en", widget: "string" }
+      - { label: "描述 (RU)", name: "description_ru", widget: "text" }
+      - { label: "描述 (中文)", name: "description_zh", widget: "text" }
+      - { label: "Description (EN)", name: "description_en", widget: "text" }
+
+  - name: "projects"
+    label: "标杆项目 (Projects)"
+    folder: "content/projects"
+    format: "json"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "发布日期", name: "published_date", widget: "datetime" }
+      - { label: "实景图", name: "image", widget: "image" }
+      - { label: "产品标签", name: "product_tag", widget: "string" }
+      - { label: "标题 (RU)", name: "title_ru", widget: "string" }
+      - { label: "标题 (中文)", name: "title_zh", widget: "string" }
+      - { label: "Title (EN)", name: "title_en", widget: "string" }
+      - { label: "摘要 (RU)", name: "summary_ru", widget: "text" }
+      - { label: "摘要 (中文)", name: "summary_zh", widget: "text" }
+      - { label: "Summary (EN)", name: "summary_en", widget: "text" }
+
+  - name: "news"
+    label: "技术动态 (News)"
+    folder: "content/news"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "发布日期", name: "date", widget: "datetime" }
+      - { label: "标签", name: "tag", widget: "string" }
+      - { label: "配图", name: "cover_image", widget: "image", required: false }
+      - { label: "标题 (RU)", name: "title_ru", widget: "string" }
+      - { label: "标题 (中文)", name: "title_zh", widget: "string" }
+      - { label: "Title (EN)", name: "title_en", widget: "string" }
+      - { label: "摘要 (RU)", name: "excerpt_ru", widget: "text" }
+      - { label: "摘要 (中文)", name: "excerpt_zh", widget: "text" }
+      - { label: "Excerpt (EN)", name: "excerpt_en", widget: "text" }
+      - { label: "正文 (Markdown)", name: "body", widget: "markdown" }
+
+  - name: "careers"
+    label: "招纳贤士 (Careers)"
+    folder: "content/careers"
+    format: "json"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "地点 (RU)", name: "location_ru", widget: "string" }
+      - { label: "地点 (中文)", name: "location_zh", widget: "string" }
+      - { label: "Location (EN)", name: "location_en", widget: "string" }
+      - { label: "岗位名 (RU)", name: "title_ru", widget: "string" }
+      - { label: "岗位名 (中文)", name: "title_zh", widget: "string" }
+      - { label: "Title (EN)", name: "title_en", widget: "string" }
+      - { label: "职责 (RU)", name: "summary_ru", widget: "text" }
+      - { label: "职责 (中文)", name: "summary_zh", widget: "text" }
+      - { label: "Summary (EN)", name: "summary_en", widget: "text" }
+
+  - name: "resources"
+    label: "白皮书与资料中心 (Resources)"
+    folder: "content/resources"
+    format: "json"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "标题 (RU)", name: "title_ru", widget: "string" }
+      - { label: "标题 (中文)", name: "title_zh", widget: "string" }
+      - { label: "Title (EN)", name: "title_en", widget: "string" }
+      - { label: "简介 (RU)", name: "summary_ru", widget: "text" }
+      - { label: "简介 (中文)", name: "summary_zh", widget: "text" }
+      - { label: "Summary (EN)", name: "summary_en", widget: "text" }
+
+  - name: "partners"
+    label: "渠道与合作伙伴 (Partners)"
+    folder: "content/partners"
+    format: "json"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "层级 (RU)", name: "title_ru", widget: "string" }
+      - { label: "层级 (中文)", name: "title_zh", widget: "string" }
+      - { label: "Tier (EN)", name: "title_en", widget: "string" }
+      - { label: "说明 (RU)", name: "summary_ru", widget: "text" }
+      - { label: "说明 (中文)", name: "summary_zh", widget: "text" }
+      - { label: "Summary (EN)", name: "summary_en", widget: "text" }

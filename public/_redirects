@@ -1,0 +1,2 @@
+# Cloudflare Pages SPA fallback (existing static files like /sitemap-index.xml, /robots.txt, /videos/*, /images/* are served first)
+/*    /index.html   200

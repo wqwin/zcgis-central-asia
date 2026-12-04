@@ -1,0 +1,82 @@
+{
+  "projectId": "6981881234729739980",
+  "title": "ZCGIS Central Asia B2B Website",
+  "designSystem": {
+    "id": "assets/13061317585852763301",
+    "displayName": "ZCGIS Enterprise Geospatial Design System",
+    "colorMode": "LIGHT",
+    "primaryColor": "#0F294A",
+    "secondaryColor": "#00A8E8",
+    "tertiaryColor": "#2563EB",
+    "neutralColor": "#F4F7FA",
+    "headlineFont": "Montserrat",
+    "bodyFont": "Inter",
+    "roundness": "ROUND_EIGHT"
+  },
+  "screens": [
+    {
+      "id": "90d22f1f089140fba4ed8cfef857f304",
+      "slug": "homepage-desktop-ru",
+      "title": "ZCGIS — Главная страница (Десктоп 1440px)",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 8434
+    },
+    {
+      "id": "628e10724c874143979f1fdb14529f5d",
+      "slug": "homepage-mobile-ru",
+      "title": "ZCGIS — Мобильная главная страница (390px)",
+      "deviceType": "MOBILE",
+      "width": 780,
+      "height": 12294
+    },
+    {
+      "id": "05b1e625ddd34bb7979c9855899d7683",
+      "slug": "live-demo-desktop-ru",
+      "title": "ZCGIS — Онлайн-демо 3D WebGIS (Интерактивная песочница)",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 2048
+    },
+    {
+      "id": "34433b321d524a39b6232acdf8df1ae0",
+      "slug": "live-demo-mobile-ru",
+      "title": "ZCGIS — Мобильное онлайн-демо 3D WebGIS (390px)",
+      "deviceType": "MOBILE",
+      "width": 780,
+      "height": 1768
+    },
+    {
+      "id": "93a3f84ee9bc4108a801493848a3d698",
+      "slug": "spacebase-desktop-ru",
+      "title": "ZCGIS SpaceBase® — Платформа пространственных данных",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 6012
+    },
+    {
+      "id": "1c32eb21ad77438387dfca26c0b86915",
+      "slug": "spacebase-mobile-ru",
+      "title": "ZCGIS SpaceBase® — Мобильная страница продукта (390px)",
+      "deviceType": "MOBILE",
+      "width": 780,
+      "height": 5748
+    },
+    {
+      "id": "90a4a314510c44fead3d81672c0bc276",
+      "slug": "agrisense-desktop-ru",
+      "title": "ZCGIS AgriSense® — Цифровое земледелие и мониторинг сельхозугодий",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 6726
+    },
+    {
+      "id": "facb527ef1b74316a0e810c2cf0e3d6a",
+      "slug": "agrisense-mobile-ru",
+      "title": "ZCGIS AgriSense® — Мобильная страница решения (390px)",
+      "deviceType": "MOBILE",
+      "width": 780,
+      "height": 6948
+    }
+  ]
+}
