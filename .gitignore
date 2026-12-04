@@ -6,5 +6,5 @@ dist/
 Thumbs.db
 public/videos/clips/
 .stitch/designs/*.png
-pages/
+/pages/
 e2e/
